@@ -1283,3 +1283,65 @@ input:focus-visible {
   outline: none;
   border-radius: 18px !important;
 }
+/* =========================================
+   OG WEB - CHRISTMAS SNOW ANIMATION
+========================================= */
+
+#og-snow-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 800;
+}
+
+.og-snowflake {
+  position: absolute;
+  top: -12vh;
+  left: var(--snow-left);
+  color: #fff;
+  opacity: var(--snow-opacity);
+  font-size: var(--snow-size);
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.7),
+               0 0 10px rgba(225, 6, 0, 0.35);
+  animation: og-snow-fall var(--snow-duration) linear
+             var(--snow-delay) infinite;
+  will-change: transform;
+}
+
+.og-snowflake.og-snow-dot {
+  width: var(--snow-size);
+  height: var(--snow-size);
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 7px rgba(255, 255, 255, 0.7);
+}
+
+@keyframes og-snow-fall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(var(--snow-drift), 50vh, 0)
+               rotate(180deg);
+  }
+
+  100% {
+    transform: translate3d(0, 110vh, 0) rotate(360deg);
+  }
+}
+
+/* Mobile performance */
+@media (max-width: 600px) {
+  .og-snowflake {
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #og-snow-layer {
+    display: none;
+  }
+}
