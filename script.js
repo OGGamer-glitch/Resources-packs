@@ -436,3 +436,71 @@ document.addEventListener("DOMContentLoaded", () => {
   /* INITIALIZE */
   performSearch();
 });
+  /* =========================================
+     OG WEB - CHRISTMAS SNOW EFFECT
+  ========================================= */
+
+  const snowLayer = document.createElement("div");
+  snowLayer.id = "og-snow-layer";
+  snowLayer.setAttribute("aria-hidden", "true");
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (!reducedMotion) {
+    const isMobile = window.matchMedia("(max-width: 600px)").matches;
+    const snowCount = isMobile ? 14 : 30;
+    const snowFragment = document.createDocumentFragment();
+
+    for (let i = 0; i < snowCount; i++) {
+      const snow = document.createElement("span");
+
+      const isSymbol = i % 5 === 0;
+
+      snow.className = isSymbol
+        ? "og-snowflake"
+        : "og-snowflake og-snow-dot";
+
+      if (isSymbol) {
+        snow.textContent = "❄";
+      }
+
+      snow.style.setProperty(
+        "--snow-left",
+        `${Math.random() * 100}%`
+      );
+
+      snow.style.setProperty(
+        "--snow-size",
+        `${isSymbol ? 12 + Math.random() * 8 : 3 + Math.random() * 4}px`
+      );
+
+      snow.style.setProperty(
+        "--snow-duration",
+        `${9 + Math.random() * 12}s`
+      );
+
+      snow.style.setProperty(
+        "--snow-delay",
+        `${-Math.random() * 20}s`
+      );
+
+      snow.style.setProperty(
+        "--snow-drift",
+        `${-35 + Math.random() * 70}px`
+      );
+
+      snow.style.setProperty(
+        "--snow-opacity",
+        `${0.35 + Math.random() * 0.55}`
+      );
+
+      snowFragment.appendChild(snow);
+    }
+
+    snowLayer.appendChild(snowFragment);
+    document.body.appendChild(snowLayer);
+  }
+
+  /* END CHRISTMAS SNOW EFFECT */
