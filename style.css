@@ -1345,3 +1345,117 @@ input:focus-visible {
     display: none;
   }
 }
+/* =========================================
+   OG WEB - EXTRA CHRISTMAS DETAILS
+========================================= */
+
+/* Christmas style for Welcome heading */
+.hero h1 {
+  position: relative;
+  text-shadow:
+    0 0 8px rgba(255, 255, 255, 0.15),
+    0 0 18px rgba(225, 6, 0, 0.3);
+}
+
+.hero h1::before {
+  content: "❄";
+  position: absolute;
+  left: -35px;
+  top: 0;
+  color: #ffffff;
+  font-size: 20px;
+  animation: og-christmas-twinkle 2s ease-in-out infinite;
+}
+
+.hero h1::after {
+  content: "❄";
+  position: absolute;
+  right: -35px;
+  top: 0;
+  color: #e10600;
+  font-size: 20px;
+  animation: og-christmas-twinkle 2.5s ease-in-out infinite;
+}
+
+.hero h1 span {
+  text-shadow:
+    0 0 8px rgba(225, 6, 0, 0.6),
+    0 0 18px rgba(225, 6, 0, 0.3);
+}
+
+/* Snowflakes around top navigation */
+.site-header::before,
+.site-header::after {
+  position: absolute;
+  top: 5px;
+  pointer-events: none;
+  z-index: 2;
+  font-size: 15px;
+  color: #ffffff;
+  opacity: 0.8;
+  animation: og-nav-snow 3s ease-in-out infinite;
+}
+
+.site-header::before {
+  content: "❄  ·  ❄";
+  left: 12px;
+}
+
+.site-header::after {
+  content: "❄  ·  ❄";
+  right: 12px;
+  animation-delay: 1.5s;
+}
+
+/* Gentle Christmas sparkle */
+@keyframes og-christmas-twinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-4px) rotate(15deg);
+  }
+}
+
+@keyframes og-nav-snow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(5px);
+  }
+}
+
+/* Small-screen adjustment */
+@media (max-width: 700px) {
+  .hero h1::before {
+    left: -20px;
+    font-size: 14px;
+  }
+
+  .hero h1::after {
+    right: -20px;
+    font-size: 14px;
+  }
+
+  .site-header::before,
+  .site-header::after {
+    font-size: 10px;
+  }
+}
+
+/* Reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .hero h1::before,
+  .hero h1::after,
+  .site-header::before,
+  .site-header::after {
+    animation: none;
+  }
+}
